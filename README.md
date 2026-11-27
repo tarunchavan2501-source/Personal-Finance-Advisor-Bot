@@ -1,4 +1,4 @@
-# FinVise AI - Personal Finance Advisor (Made for India)
+AI Personal finance- Personal Finance Advisor (Made for India)
 
 > **Live Website Link**: [https://quiet-stardust-eacb3c.netlify.app](https://quiet-stardust-eacb3c.netlify.app)
 > updated link :https://chipper-toffee-138b1c.netlify.app/
