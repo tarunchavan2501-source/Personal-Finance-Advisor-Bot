@@ -3,42 +3,232 @@
 > **Live Website**: [(https://quiet-stardust-eacb3c.netlify.app)  
 > **Platform**: Web (Mobile Phones, Tablets & Laptops)  
 > **Target Audience**: Salaried Professionals, College Students, Freelancers, and Household Managers in India
+# Personal-Finance-Advisor-Bot
+
+An intelligent personal finance and BFSI web application built with Python (Flask) and JavaScript. It evaluates loan eligibility, analyzes credit score health, computes EMI obligations, and delivers automated financial advisory recommendations.
 
 ---
 
-## Project Overview
-
-**Personal-Finance-Advisor-Bot** is a clean, modern personal finance assistant built for Indian economic workflows and everyday spending habits. It helps individuals and families log monthly take-home income, track expenses across essential Indian categories, evaluate financial health using the **50-30-20 rule**, and model long-term wealth growth through **SIP (Systematic Investment Plans)** and emergency runway projections.
-
-The app runs client-side with zero external setup required, while supporting optional cloud AI integration via Google Gemini.
-
----
-
-## Key Features
-
-### 1. Ready-Made Life Situation Profiles (1-Click Load)
-- **Salaried Professional (₹85,000/mo)**: Fixed monthly commitments (rent, EMIs), daily UPI tracking, and disciplined mutual fund investing.
-- **College Student (₹15,000/mo)**: Pocket allowance budgeting, mess vs. eating-out tracking, and early micro-investing (₹500 SIP).
-- **Freelancer (₹60,000/mo)**: Variable monthly invoices, 6-month buffer runway planning, and advance tax reserves.
-- **Household Manager (₹1,20,000/mo)**: Combined family budgeting covering school fees, utilities, medical safety nets, and household goals.
-
-### 2. Live Financial Health & 50-30-20 Rule Engine
-- **Needs (Target ≤ 50%)**: Rent, utilities, groceries, and transport.
-- **Wants (Target ≤ 30%)**: Outings, shopping, and dining out.
-- **Savings (Target ≥ 20%)**: Automated SIPs, liquid funds, and emergency cushions.
-- **Health Score**: Real-time score out of 100 paired with practical guidance.
-
-### 3. SIP & Compound Interest Wealth Simulator
-- Interactive investment slider projecting compound growth over **1, 3, 5, and 10 years** at historical Nifty 50 averages (~12% p.a.).
-- Automated **6-Month Emergency Runway** calculation based on monthly essential expenses.
-
-### 4. Privacy by Design
-- No logins, passwords, or credit card details required. All financial records and snapshots stay strictly in your browser's `localStorage`.
+## Table of Contents
+1. [Overview](#overview)
+2. [Core Features](#core-features)
+3. [System Architecture](#system-architecture)
+4. [Project Structure](#project-structure)
+5. [Financial Logic and Formulas](#financial-logic-and-formulas)
+6. [API Documentation](#api-documentation)
+7. [Environment Variables](#environment-variables)
+8. [Installation and Local Setup](#installation-and-local-setup)
+9. [Deployment Guide](#deployment-guide)
+10. [Troubleshooting and FAQ](#troubleshooting-and-faq)
+11. [Disclaimer & License](#disclaimer--license)
 
 ---
 
-## Quick Start (Run Locally)
+## Overview
 
-1. Clone the repository:
-   ```bash
+Personal-Finance-Advisor-Bot simplifies retail financial assessment by providing automated pre-qualification screening and financial advisory. Instead of requiring manual review, the application validates applicant profiles against standard debt-to-income (DTI) thresholds, credit brackets, and repayment models to estimate loan approvals, affordability, and risk ratings.
+
+The project runs as a lightweight, production-ready Flask server with a responsive user interface and modular integrations for Claude AI advisory insights and Google Sheets audit logging.
+
+---
+
+## Core Features
+
+- **Loan Qualification Engine:** Instant eligibility assessment based on monthly net income, existing liabilities, requested amounts, and credit profile.
+- **Credit Health & Risk Analysis:** Evaluates applicant risk tiers (Low, Moderate, High) using standard lending benchmarks.
+- **EMI & Amortization Calculator:** Calculates monthly installments, total interest charges, and loan tenure impacts.
+- **Financial Advisory Engine:** Delivers structured, actionable tips to assist applicants in improving their financial standing.
+- **Optional Claude AI Advisor:** Integrates with Anthropic's Claude API to generate contextual financial recommendations.
+- **Optional Google Sheets Record Keeping:** Automatically logs user submissions to an external Google Sheet for tracking.
+- **Production Health Monitoring:** Dedicated `/health` endpoint for uptime verification and deployment monitoring.
+
+---
+
+## System Architecture
+
+```text
+[ Client Browser ]
+        │
+        │ HTTP (Form Data / JSON)
+        ▼
+[ Flask Server (app.py) ]
+        │
+        ├── Input Validation & Sanitization
+        ├── Financial Computation Engine (EMI, DTI, Risk)
+        ├── Dynamic Templates (Jinja2 / index.html)
+        │
+        ├── [Optional] Anthropic Claude API (Advisory Insights)
+        └── [Optional] Google Sheets API (Audit Log)
+```
+
+---
+
+## Project Structure
+
+```text
+Personal-Finance-Advisor-Bot/
+├── static/
+│   ├── css/
+│   │   └── style.css            # Custom UI styling and responsive layouts
+│   └── js/
+│       └── app.js               # Client-side validation & UI handlers
+├── templates/
+│   └── index.html               # Main dashboard UI
+├── .env.example                 # Template for environment configuration
+├── app.py                       # Core Flask application and endpoints
+├── Procfile                     # Web process config for cloud deployments (Gunicorn)
+├── render.yaml                  # Infrastructure-as-code for Render deployment
+├── requirements.txt             # Project Python dependencies
+├── LICENSE                      # MIT Open-Source License
+└── README.md                    # Project documentation
+```
+
+---
+
+## Financial Logic and Formulas
+
+### 1. Debt-to-Income (DTI) Ratio
+Lenders measure borrower repayment capability using the Debt-to-Income ratio:
+
+$$\text{DTI (\%)} = \left( \frac{\text{Existing Monthly Debt} + \text{Proposed Loan EMI}}{\text{Net Monthly Income}} \right) \times 100$$
+
+- **DTI <= 40%:** Low Risk (Eligible / Standard Approval)
+- **40% < DTI <= 50%:** Moderate Risk (Conditional Approval / Lower Principal)
+- **DTI > 50%:** High Risk (Ineligible / High Debt Burden)
+
+### 2. Standard EMI Calculation Formula
+$$\text{EMI} = P \times r \times \frac{(1 + r)^n}{(1 + r)^n - 1}$$
+
+Where:
+- $P$ = Principal Loan Amount
+- $r$ = Monthly interest rate ($\text{Annual Rate} \div 12 \div 100$)
+- $n$ = Loan tenure in months
+
+---
+
+## API Documentation
+
+### 1. Health Check
+- **Endpoint:** `GET /health`
+- **Purpose:** Verifies web service availability.
+- **Response (200 OK):**
+  ```json
+  {
+    "status": "healthy"
+  }
+  ```
+
+### 2. Loan Evaluation Request
+- **Endpoint:** `POST /evaluate` (or corresponding action route in `app.py`)
+- **Headers:** `Content-Type: application/json`
+- **Request Body:**
+  ```json
+  {
+    "monthly_income": 60000,
+    "existing_emi": 5000,
+    "requested_amount": 300000,
+    "tenure_months": 24,
+    "credit_score": 750
+  }
+  ```
+- **Response Body (200 OK):**
+  ```json
+  {
+    "status": "success",
+    "eligible": true,
+    "calculated_emi": 13915.42,
+    "dti_ratio": 31.52,
+    "risk_level": "Low",
+    "message": "Applicant meets low-risk criteria for approval."
+  }
+  ```
+
+---
+
+## Environment Variables
+
+Personal-Finance-Advisor-Bot works out of the box in standalone rule-based mode. To enable external cloud services, configure `.env` based on `.env.example`:
+
+| Key | Required | Default | Description |
+| :--- | :---: | :---: | :--- |
+| `PORT` | No | `5000` | Local web server port |
+| `FLASK_ENV` | No | `production` | Environment mode (`development` or `production`) |
+| `ANTHROPIC_API_KEY` | Optional | `None` | Anthropic API key for Claude advisory suggestions |
+| `GOOGLE_SHEETS_CREDENTIALS` | Optional | `None` | Service account JSON path/string for record keeping |
+| `SPREADSHEET_ID` | Optional | `None` | Google Sheet ID for storing applications |
+
+---
+
+## Installation and Local Setup
+
+### System Prerequisites
+- Python 3.9+
+- Git
+
+### 1. Clone the Repository
+```bash
+git clone https://github.com/your-username/Personal-Finance-Advisor-Bot.git
+cd Personal-Finance-Advisor-Bot
+```
+
+### 2. Set Up Virtual Environment
+- **Windows:**
+  ```powershell
+  python -m venv .venv
+  .\.venv\Scripts\activate
+  ```
+- **macOS / Linux:**
+  ```bash
+  python3 -m venv .venv
+  source .venv/bin/activate
+  ```
+
+### 3. Install Dependencies
+```bash
+pip install --upgrade pip
+pip install -r requirements.txt
+```
+
+### 4. Configure Environment (Optional)
+```bash
+cp .env.example .env
+```
+
+### 5. Launch Application
+```bash
+python app.py
+```
+Open your browser and navigate to: `http://127.0.0.1:5000`
+
+---
+
+## Deployment Guide
+
+### Deploying to Render
+This repository includes a `render.yaml` blueprint for automated deployment:
+1. Go to [Render Dashboard](https://dashboard.render.com).
+2. Select **New +** ➔ **Blueprint**.
+3. Connect your `Personal-Finance-Advisor-Bot` repository.
+4. Render automatically configures:
+   - **Environment:** Python
+   - **Build Command:** `pip install -r requirements.txt`
+   - **Start Command:** `gunicorn app:app` (via `Procfile`)
+5. Click **Apply** to deploy.
+
+---
+
+## Troubleshooting and FAQ
+
+- **Port Conflict:** If port 5000 is occupied, set an alternative port:
+  - Windows: `$env:PORT="5050"; python app.py`
+  - macOS/Linux: `PORT=5050 python app.py`
+- **ModuleNotFoundError:** Ensure your virtual environment is active before running `pip install -r requirements.txt`.
+- **External Keys Not Provided:** If API keys are omitted, the application runs locally using rule-based calculations without errors.
+
+---
+
+## Disclaimer & License
+
+- **Disclaimer:** This project is developed for educational and portfolio demonstration purposes. It does not provide certified financial advice or official banking underwriting.
+- **License:** Distributed under the [MIT License](LICENSE).
    git clone [https://github.com/tarunchavan2501-source/Personal-Finance-Advisor-Bot
