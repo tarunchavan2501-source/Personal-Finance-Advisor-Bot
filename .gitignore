@@ -1,0 +1,23 @@
+# Python scripts (temporary helpers)
+check_tags.py
+find_elements.py
+inspect_chars.py
+remove_logo.py
+show_nav.py
+show_pills.py
+fix_text.py
+clean_symbols.py
+fix_buttons.py
+check_ids.py
+check_chart.py
+generate_ppt.py
+
+# Database (local only)
+finvise.db
+
+# Temp files
+~$*.pptx
+*.pyc
+__pycache__/
+.env
+venv/
