@@ -4,6 +4,7 @@
 > **Platform**: Web (Mobile Phones, Tablets & Laptops)  
 > **Target Audience**: Salaried Professionals, College Students, Freelancers, and Household Managers in India
 # Personal-Finance-Advisor-Bot
+(Documentation)
 
 An intelligent personal finance and BFSI web application built with Python (Flask) and JavaScript. It evaluates loan eligibility, analyzes credit score health, computes EMI obligations, and delivers automated financial advisory recommendations.
 
