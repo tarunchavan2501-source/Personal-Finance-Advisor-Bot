@@ -18,25 +18,6 @@
 
 ---
 
-## Project Screenshots
-
-### Hero — Landing Page
-![Hero Landing Page](documentation/screenshots/01_hero_landing.jpg)
-
-### Life Situation Profiles — 1-Click Load
-![Life Situation Profiles](documentation/screenshots/02_life_situation_profiles.jpg)
-
-### Easy Monthly Money Calculator
-![Budget Calculator](documentation/screenshots/03_budget_calculator.jpg)
-
-### Financial Health Dashboard — 50-30-20 Rule Analysis
-![Financial Health Dashboard](documentation/screenshots/04_financial_health_dashboard.jpg)
-
-### Emergency Fund and SIP Wealth Growth Simulator
-![SIP Wealth Simulator](documentation/screenshots/05_sip_wealth_simulator.png)
-
----
-
 ## Project Overview
 
 **FinVise AI** is a clean, modern personal finance advisor designed specifically for Indian economic workflows and spending habits. It helps individuals and families to:
@@ -92,18 +73,12 @@ The entire platform runs **client-side with zero external setup** — no login r
 | India-Specific Wealth Strategy | Tax saving (80C), ELSS, PPF, NPS guidance |
 | Monthly Financial Executive Summary | One-page summary of your complete financial picture |
 
-### 6. Saved Monthly Snapshots and History
+### 6. Privacy by Design
 
-- Save any month's financial snapshot to browser local storage
-- View and compare previous months anytime
-- Zero data sharing — everything stays in your browser
-
-### 7. Privacy by Design
-
-- No login required
-- No credit card or bank data
+- No login required — no accounts, no passwords
+- No credit card or bank data ever collected
 - All records stored only in your browser's local storage
-- Nothing is ever sent to any external server (unless you enable Gemini AI)
+- Nothing is sent to any server (unless you enable Gemini AI)
 
 ---
 
@@ -117,7 +92,7 @@ The entire platform runs **client-side with zero external setup** — no login r
 | Data Storage | Browser LocalStorage |
 | Deployment | Netlify (Static Hosting) |
 | Backend (optional) | Python 3 / Flask (server.py) |
-| Database (optional) | SQLite (finvise.db — for local backend) |
+| Database (optional) | SQLite (finvise.db) |
 
 ---
 
@@ -126,20 +101,22 @@ The entire platform runs **client-side with zero external setup** — no login r
 ```
 Personal-Finance-Advisor-Bot/
 |
-|-- index.html                    # Main self-contained web app (CSS + JS inlined)
-|-- style.css                     # Standalone stylesheet (reference copy)
-|-- app.js                        # Standalone JavaScript (reference copy)
-|-- server.py                     # Optional Flask backend server
-|-- README.md                     # This documentation file
+|-- index.html                    # Main self-contained web app
+|-- style.css                     # Standalone stylesheet
+|-- app.js                        # Standalone JavaScript
+|-- server.py                     # Optional Flask backend
+|-- README.md                     # This file
 |
-|-- FinVise_AI_Project_Presentation.pptx    # PowerPoint presentation (7 slides)
-|-- presentation_viewer.html                # Browser-based slide viewer
+|-- FinVise_AI_Project_Presentation.pptx    # PowerPoint (7 slides)
+|-- presentation_viewer.html                # Browser slide viewer
 |
 |-- documentation/
-|   |-- architecture.md           # System architecture and design decisions
-|   |-- workflow.md               # User workflow and data flow diagram
-|   |-- features.md               # Detailed feature specifications
-|   |-- screenshots/              # Live UI screenshots
+|   |-- FinVise_AI_Documentation.docx       # Full MS Word project report
+|   |-- architecture.md                     # System architecture
+|   |-- workflow.md                         # User workflow and data flow
+|   |-- features.md                         # Feature specifications
+|   |-- USER_GUIDE.md                       # Step-by-step user guide
+|   |-- screenshots/                        # Live UI screenshots
 |       |-- 01_hero_landing.jpg
 |       |-- 02_life_situation_profiles.jpg
 |       |-- 03_budget_calculator.jpg
@@ -155,56 +132,36 @@ Personal-Finance-Advisor-Bot/
 
 Just open: **[https://chipper-toffee-138b1c.netlify.app](https://chipper-toffee-138b1c.netlify.app)**
 
-No download, no setup needed.
+No download, no setup needed. Works on all devices.
 
 ### Option 2 — Run Locally (Offline)
 
-1. Clone the repository:
-   ```bash
-   git clone https://github.com/tarunchavan2501-source/Personal-Finance-Advisor-Bot.git
-   cd Personal-Finance-Advisor-Bot
-   ```
+```bash
+git clone https://github.com/tarunchavan2501-source/Personal-Finance-Advisor-Bot.git
+cd Personal-Finance-Advisor-Bot
+# Just open index.html in any browser — no server needed
+```
 
-2. Open `index.html` directly in any web browser:
-   ```
-   Chrome, Edge, Safari, or Firefox — just double-click the file
-   ```
+### Option 3 — Run with Flask Backend
 
-3. That is it. No server needed. No npm. No Python install.
-
-### Option 3 — Run with Flask Backend (Advanced)
-
-1. Install Python 3.10 or higher
-2. Install dependencies:
-   ```bash
-   pip install flask flask-cors
-   ```
-3. Start the backend server:
-   ```bash
-   python server.py
-   ```
-4. Open your browser and go to: **`http://127.0.0.1:5000`**
+```bash
+pip install flask flask-cors
+python server.py
+# Open http://127.0.0.1:5000 in your browser
+```
 
 ---
 
-## How to Enable AI Advice (Google Gemini)
+## Documentation
 
-1. Go to [https://aistudio.google.com/](https://aistudio.google.com/) — it is free
-2. Click **"Get API Key"** and copy your key
-3. On the FinVise AI website, click **"Gemini Key"** in the top navigation
-4. Paste your API key and click Save
-5. Now click **"Generate AI financial plan"** to receive personalized recommendations
-
-> Your API key is saved only in your browser. It is never sent to our servers.
-
----
-
-## Detailed Documentation
-
-- **System Architecture:** [documentation/architecture.md](documentation/architecture.md)
-- **User Workflow:** [documentation/workflow.md](documentation/workflow.md)
-- **Feature Specifications:** [documentation/features.md](documentation/features.md)
-- **All Screenshots:** [documentation/screenshots/](documentation/screenshots/)
+| Document | Description |
+|:---|:---|
+| [Full Project Report (Word)](documentation/FinVise_AI_Documentation.docx) | Complete MS Word documentation — 17 sections |
+| [System Architecture](documentation/architecture.md) | Architecture diagram and design decisions |
+| [User Workflow](documentation/workflow.md) | Step-by-step user journey and data flow |
+| [Feature Specifications](documentation/features.md) | All 8 features with detailed specs |
+| [User Guide](documentation/USER_GUIDE.md) | How to use FinVise AI — for beginners |
+| [Screenshots](documentation/screenshots/) | 5 live UI screenshots |
 
 ---
 
@@ -220,27 +177,19 @@ No download, no setup needed.
 
 ---
 
-## Deployment Guide
+## How to Enable AI Advice (Free)
 
-### Deploy to Netlify (Recommended — Free)
-
-1. Go to [https://app.netlify.com/drop](https://app.netlify.com/drop)
-2. Drag and drop the entire project folder
-3. Your site goes live instantly with a free HTTPS link
-
-### Connect GitHub for Auto-Deploy
-
-1. Go to [app.netlify.com](https://app.netlify.com) and open your site
-2. Go to **Site Configuration** → **Build and Deploy** → **Link site to Git**
-3. Choose GitHub and select your repository
-4. Set publish directory to `/` (root)
-5. Click Deploy — now every GitHub push auto-updates your live site
+1. Go to [https://aistudio.google.com/](https://aistudio.google.com/) — it is free
+2. Click **"Get API Key"** and copy your key
+3. On the FinVise AI website, click **"Gemini Key"** in the top navigation
+4. Paste your API key and click Save
+5. Click **"Generate AI financial plan"** to get personalised recommendations
 
 ---
 
 ## Financial and Legal Disclaimer
 
-> **IMPORTANT:** FinVise AI provides automated financial summaries and AI-generated educational budgeting recommendations based solely on user-entered data. It is **not** a bank, registered financial planner, tax consultant, or licensed investment advisor. All investment and financial decisions should be verified with qualified professionals. Past market returns (like Nifty 50 historical averages) do not guarantee future performance.
+> **IMPORTANT:** FinVise AI provides automated financial summaries and AI-generated educational budgeting recommendations based solely on user-entered data. It is **not** a bank, registered financial planner, tax consultant, or licensed investment advisor. All investment and financial decisions should be verified with qualified professionals.
 
 ---
 
@@ -254,4 +203,4 @@ This project is licensed under the **MIT License** — free to use, modify, and 
 
 **Tarun Chavan**
 - GitHub: [@tarunchavan2501-source](https://github.com/tarunchavan2501-source)
-- Project: [FinVise AI — Personal Finance Advisor for India](https://chipper-toffee-138b1c.netlify.app)
+- Live Project: [https://chipper-toffee-138b1c.netlify.app](https://chipper-toffee-138b1c.netlify.app)
