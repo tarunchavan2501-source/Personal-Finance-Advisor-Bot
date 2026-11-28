@@ -1,265 +1,235 @@
-# FinVise AI - Personal Finance Advisor
+# Personal-Finance-Advisor-Bot
 
-> **An AI-powered personal finance management platform built for Indian users — with smart budget tracking, SIP wealth simulation, 50-30-20 rule analysis, and Google Gemini AI integration.**
+> **Live Website**: [(https://quiet-stardust-eacb3c.netlify.app)  
+> **Platform**: Web (Mobile Phones, Tablets & Laptops)  
+> **Target Audience**: Salaried Professionals, College Students, Freelancers, and Household Managers in India
+# Personal-Finance-Advisor-Bot
+(Documentation)
 
-[![HTML5](https://img.shields.io/badge/Frontend-HTML5%20%2F%20CSS3%20%2F%20JavaScript-orange.svg)](https://developer.mozilla.org/en-US/docs/Web/HTML)
-[![Chart.js](https://img.shields.io/badge/Charts-Chart.js-ff6384.svg)](https://www.chartjs.org/)
-[![AI Engine](https://img.shields.io/badge/AI-Google%20Gemini-blue.svg)](https://aistudio.google.com/)
-[![Deployment](https://img.shields.io/badge/Deployed%20on-Netlify-00c7b7.svg)](https://chipper-toffee-138b1c.netlify.app)
-[![License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
-
----
-
-## Live Demo
-
-**Live Website:** [https://chipper-toffee-138b1c.netlify.app](https://chipper-toffee-138b1c.netlify.app)
-
-> Works on Mobile, Tablet, and Laptop — no installation needed. Just open in any browser.
+An intelligent personal finance and BFSI web application built with Python (Flask) and JavaScript. It evaluates loan eligibility, analyzes credit score health, computes EMI obligations, and delivers automated financial advisory recommendations.
 
 ---
 
-## Project Overview
-
-**FinVise AI** is a clean, modern personal finance advisor designed specifically for Indian economic workflows and spending habits. It helps individuals and families to:
-
-- Record their monthly take-home salary
-- Track expenses across common Indian categories (rent, groceries, UPI payments, EMIs, education, etc.)
-- Evaluate financial health against the **50-30-20 Rule**
-- Simulate long-term compound wealth growth using **SIP (Systematic Investment Plans)**
-- Get **AI-generated personalized advice** powered by Google Gemini
-
-The entire platform runs **client-side with zero external setup** — no login required, no data leaves your browser.
-
----
-
-## Screenshots
-
-> **Hero Section — Landing Page**
-
-![Hero Section](docs/screenshots/hero.png)
-
-> **Budget Calculator — Monthly Numbers Entry**
-
-![Budget Calculator](docs/screenshots/calculator.png)
-
-> **Financial Health Dashboard — 50-30-20 Analysis**
-
-![Financial Health Dashboard](docs/screenshots/dashboard.png)
-
-> **SIP Wealth Simulator — Compound Growth Projection**
-
-![SIP Simulator](docs/screenshots/sip_simulator.png)
-
-> **Life Situation Profiles — 1-Click Load**
-
-![Life Profiles](docs/screenshots/profiles.png)
+## Table of Contents
+1. [Overview](#overview)
+2. [Core Features](#core-features)
+3. [System Architecture](#system-architecture)
+4. [Project Structure](#project-structure)
+5. [Financial Logic and Formulas](#financial-logic-and-formulas)
+6. [API Documentation](#api-documentation)
+7. [Environment Variables](#environment-variables)
+8. [Installation and Local Setup](#installation-and-local-setup)
+9. [Deployment Guide](#deployment-guide)
+10. [Troubleshooting and FAQ](#troubleshooting-and-faq)
+11. [Disclaimer & License](#disclaimer--license)
 
 ---
 
-## Key Features
+## Overview
 
-### 1. Ready-Made Life Situation Profiles (1-Click Load)
+Personal-Finance-Advisor-Bot simplifies retail financial assessment by providing automated pre-qualification screening and financial advisory. Instead of requiring manual review, the application validates applicant profiles against standard debt-to-income (DTI) thresholds, credit brackets, and repayment models to estimate loan approvals, affordability, and risk ratings.
 
-| Profile | Monthly Income | Focus |
-|:---|:---|:---|
-| Salaried Professional | Rs. 85,000 | EMI management, Mutual Funds, disciplined SIP |
-| College Student | Rs. 15,000 | Pocket money budgeting, micro-investing (Rs. 500 SIP) |
-| Freelancer | Rs. 60,000 | Irregular income planning, 6-month runway buffer |
-| Household Manager | Rs. 1,20,000 | Family budget, school fees, medical safety net |
-
-### 2. Easy Monthly Money Calculator
-
-- Enter your monthly salary (in-hand / take-home)
-- Record all expenses: rent, groceries, transport, mobile bill, dining, entertainment, EMI, education, medical, savings
-- Instant live calculation of remaining balance
-
-### 3. Live Financial Health and 50-30-20 Rule Engine
-
-- **Needs (Target 50% or less):** Rent, utilities, groceries, transport
-- **Wants (Target 30% or less):** Outings, shopping, dining out
-- **Savings (Target 20% or more):** SIP, liquid funds, emergency fund
-- **Health Score:** Real-time score out of 100 with actionable feedback
-- **Visual pie chart** showing your budget breakdown
-
-### 4. Detailed AI Budget Plan (4 Sections)
-
-| Section | What You Get |
-|:---|:---|
-| Customized Budget Plan | Month-by-month income vs expense breakdown |
-| Saving Suggestions | Specific tips to cut costs and save more |
-| India-Specific Wealth Strategy | Tax saving (80C), ELSS, PPF, NPS guidance |
-| Monthly Financial Executive Summary | One-page summary of your complete financial picture |
-
-### 5. SIP and Compound Interest Wealth Simulator
-
-- Interactive investment slider
-- Compound growth projections over 1, 3, 5, and 10 years
-- Based on historical Nifty 50 average returns (12% per year)
-- Automated **6-Month Emergency Runway** safety calculator
-
-### 6. Saved Monthly Snapshots and History
-
-- Save any month's financial snapshot to browser local storage
-- View and compare previous months anytime
-- Zero data sharing — everything stays in your browser
-
-### 7. Google Gemini AI Integration (Optional)
-
-- Paste your free Google Gemini API key to unlock AI-generated personalized financial advice
-- AI reads your actual numbers and gives specific recommendations
-- Works without the API key too — offline calculations remain fully functional
-
-### 8. Privacy by Design
-
-- No login required
-- No credit card or bank data
-- All records stored only in your browser's local storage
-- Nothing is ever sent to any external server (unless you enable Gemini AI)
+The project runs as a lightweight, production-ready Flask server with a responsive user interface and modular integrations for Claude AI advisory insights and Google Sheets audit logging.
 
 ---
 
-## Technology Stack
+## Core Features
 
-| Layer | Technology |
-|:---|:---|
-| Frontend | HTML5, CSS3, Vanilla JavaScript (ES6+) |
-| Charts | Chart.js (via CDN) |
-| AI Advisor | Google Gemini REST API (gemini-1.5-flash) |
-| Data Storage | Browser LocalStorage |
-| Deployment | Netlify (Static Hosting) |
-| Backend (optional) | Python 3 / Flask (server.py — for local testing) |
-| Database (optional) | SQLite (finvise.db — for local backend) |
+- **Loan Qualification Engine:** Instant eligibility assessment based on monthly net income, existing liabilities, requested amounts, and credit profile.
+- **Credit Health & Risk Analysis:** Evaluates applicant risk tiers (Low, Moderate, High) using standard lending benchmarks.
+- **EMI & Amortization Calculator:** Calculates monthly installments, total interest charges, and loan tenure impacts.
+- **Financial Advisory Engine:** Delivers structured, actionable tips to assist applicants in improving their financial standing.
+- **Optional Claude AI Advisor:** Integrates with Anthropic's Claude API to generate contextual financial recommendations.
+- **Optional Google Sheets Record Keeping:** Automatically logs user submissions to an external Google Sheet for tracking.
+- **Production Health Monitoring:** Dedicated `/health` endpoint for uptime verification and deployment monitoring.
+
+---
+
+## System Architecture
+
+```text
+[ Client Browser ]
+        │
+        │ HTTP (Form Data / JSON)
+        ▼
+[ Flask Server (app.py) ]
+        │
+        ├── Input Validation & Sanitization
+        ├── Financial Computation Engine (EMI, DTI, Risk)
+        ├── Dynamic Templates (Jinja2 / index.html)
+        │
+        ├── [Optional] Anthropic Claude API (Advisory Insights)
+        └── [Optional] Google Sheets API (Audit Log)
+```
 
 ---
 
 ## Project Structure
 
-```
-finvise-ai/
-|
-|-- index.html                   # Main self-contained web app (CSS + JS inlined)
-|-- style.css                    # Standalone stylesheet (reference copy)
-|-- app.js                       # Standalone JavaScript (reference copy)
-|-- server.py                    # Optional Flask backend server
-|-- finvise.db                   # Optional SQLite database (local only)
-|-- README.md                    # This documentation file
-|
-|-- FinVise_AI_Project_Presentation.pptx    # PowerPoint presentation (7 slides)
-|-- presentation_viewer.html                # Browser-based slide viewer
-|
-|-- docs/
-|   |-- architecture.md          # System architecture and design decisions
-|   |-- workflow.md              # User workflow and data flow diagram
-|   |-- features.md              # Detailed feature specifications
-|   |-- screenshots/             # Project UI screenshots
-|
-|-- linkedin_assets/             # LinkedIn post images and content
+```text
+Personal-Finance-Advisor-Bot/
+├── static/
+│   ├── css/
+│   │   └── style.css            # Custom UI styling and responsive layouts
+│   └── js/
+│       └── app.js               # Client-side validation & UI handlers
+├── templates/
+│   └── index.html               # Main dashboard UI
+├── .env.example                 # Template for environment configuration
+├── app.py                       # Core Flask application and endpoints
+├── Procfile                     # Web process config for cloud deployments (Gunicorn)
+├── render.yaml                  # Infrastructure-as-code for Render deployment
+├── requirements.txt             # Project Python dependencies
+├── LICENSE                      # MIT Open-Source License
+└── README.md                    # Project documentation
 ```
 
 ---
 
-## Quick Start
+## Financial Logic and Formulas
 
-### Option 1 — Use the Live Site (Easiest)
+### 1. Debt-to-Income (DTI) Ratio
+Lenders measure borrower repayment capability using the Debt-to-Income ratio:
 
-Just open: **[https://chipper-toffee-138b1c.netlify.app](https://chipper-toffee-138b1c.netlify.app)**
+$$\text{DTI (\%)} = \left( \frac{\text{Existing Monthly Debt} + \text{Proposed Loan EMI}}{\text{Net Monthly Income}} \right) \times 100$$
 
-No download, no setup needed.
+- **DTI <= 40%:** Low Risk (Eligible / Standard Approval)
+- **40% < DTI <= 50%:** Moderate Risk (Conditional Approval / Lower Principal)
+- **DTI > 50%:** High Risk (Ineligible / High Debt Burden)
 
-### Option 2 — Run Locally (Offline)
+### 2. Standard EMI Calculation Formula
+$$\text{EMI} = P \times r \times \frac{(1 + r)^n}{(1 + r)^n - 1}$$
 
-1. Clone the repository:
-   ```bash
-   git clone https://github.com/tarunchavan2501-source/Personal-Finance-Advisor-Bot.git
-   cd Personal-Finance-Advisor-Bot
-   ```
-
-2. Open `index.html` directly in any web browser:
-   ```
-   Chrome, Edge, Safari, or Firefox — just double-click the file
-   ```
-
-3. That is it. No server needed. No npm. No Python install.
-
-### Option 3 — Run with Flask Backend (Advanced)
-
-1. Install Python 3.10 or higher
-2. Install dependencies:
-   ```bash
-   pip install flask flask-cors
-   ```
-3. Start the backend server:
-   ```bash
-   python server.py
-   ```
-4. Open your browser and go to: **`http://127.0.0.1:5000`**
+Where:
+- $P$ = Principal Loan Amount
+- $r$ = Monthly interest rate ($\text{Annual Rate} \div 12 \div 100$)
+- $n$ = Loan tenure in months
 
 ---
 
-## How to Enable AI Advice (Google Gemini)
+## API Documentation
 
-1. Go to [https://aistudio.google.com/](https://aistudio.google.com/) — it is free
-2. Click **"Get API Key"** and copy your key
-3. On the FinVise AI website, scroll down to **"Gemini AI API Configuration"**
-4. Paste your API key and click Save
-5. Now click **"Get My AI Budget Plan"** to receive personalized recommendations
+### 1. Health Check
+- **Endpoint:** `GET /health`
+- **Purpose:** Verifies web service availability.
+- **Response (200 OK):**
+  ```json
+  {
+    "status": "healthy"
+  }
+  ```
 
-> Your API key is saved only in your browser. It is never sent to our servers.
+### 2. Loan Evaluation Request
+- **Endpoint:** `POST /evaluate` (or corresponding action route in `app.py`)
+- **Headers:** `Content-Type: application/json`
+- **Request Body:**
+  ```json
+  {
+    "monthly_income": 60000,
+    "existing_emi": 5000,
+    "requested_amount": 300000,
+    "tenure_months": 24,
+    "credit_score": 750
+  }
+  ```
+- **Response Body (200 OK):**
+  ```json
+  {
+    "status": "success",
+    "eligible": true,
+    "calculated_emi": 13915.42,
+    "dti_ratio": 31.52,
+    "risk_level": "Low",
+    "message": "Applicant meets low-risk criteria for approval."
+  }
+  ```
 
 ---
 
-## Detailed Documentation
+## Environment Variables
 
-- **System Architecture:** [docs/architecture.md](docs/architecture.md)
-- **User Workflow:** [docs/workflow.md](docs/workflow.md)
-- **Feature Specifications:** [docs/features.md](docs/features.md)
+Personal-Finance-Advisor-Bot works out of the box in standalone rule-based mode. To enable external cloud services, configure `.env` based on `.env.example`:
+
+| Key | Required | Default | Description |
+| :--- | :---: | :---: | :--- |
+| `PORT` | No | `5000` | Local web server port |
+| `FLASK_ENV` | No | `production` | Environment mode (`development` or `production`) |
+| `ANTHROPIC_API_KEY` | Optional | `None` | Anthropic API key for Claude advisory suggestions |
+| `GOOGLE_SHEETS_CREDENTIALS` | Optional | `None` | Service account JSON path/string for record keeping |
+| `SPREADSHEET_ID` | Optional | `None` | Google Sheet ID for storing applications |
 
 ---
 
-## Target Users
+## Installation and Local Setup
 
-| User Type | Age Group | Main Benefit |
-|:---|:---|:---|
-| Salaried professionals | 25-40 years | EMI planning and investment tracking |
-| College students | 18-24 years | Pocket money management and saving habits |
-| Freelancers | 25-45 years | Irregular income management and tax planning |
-| Homemakers | 30-50 years | Family budget planning and goal tracking |
-| First-time earners | 22-28 years | Building financial discipline from day one |
+### System Prerequisites
+- Python 3.9+
+- Git
+
+### 1. Clone the Repository
+```bash
+git clone https://github.com/your-username/Personal-Finance-Advisor-Bot.git
+cd Personal-Finance-Advisor-Bot
+```
+
+### 2. Set Up Virtual Environment
+- **Windows:**
+  ```powershell
+  python -m venv .venv
+  .\.venv\Scripts\activate
+  ```
+- **macOS / Linux:**
+  ```bash
+  python3 -m venv .venv
+  source .venv/bin/activate
+  ```
+
+### 3. Install Dependencies
+```bash
+pip install --upgrade pip
+pip install -r requirements.txt
+```
+
+### 4. Configure Environment (Optional)
+```bash
+cp .env.example .env
+```
+
+### 5. Launch Application
+```bash
+python app.py
+```
+Open your browser and navigate to: `http://127.0.0.1:5000`
 
 ---
 
 ## Deployment Guide
 
-### Deploy to Netlify (Recommended — Free)
-
-1. Go to [https://app.netlify.com/drop](https://app.netlify.com/drop)
-2. Drag and drop the entire `finvise-ai` folder
-3. Your site goes live instantly with a free HTTPS link
-
-### Connect GitHub for Auto-Deploy
-
-1. Go to [app.netlify.com](https://app.netlify.com) and open your site
-2. Go to **Site Configuration** → **Build and Deploy** → **Link site to Git**
-3. Choose GitHub and select your repository
-4. Set publish directory to `/` (root)
-5. Click Deploy — now every GitHub push auto-updates your live site
+### Deploying to Render
+This repository includes a `render.yaml` blueprint for automated deployment:
+1. Go to [Render Dashboard](https://dashboard.render.com).
+2. Select **New +** ➔ **Blueprint**.
+3. Connect your `Personal-Finance-Advisor-Bot` repository.
+4. Render automatically configures:
+   - **Environment:** Python
+   - **Build Command:** `pip install -r requirements.txt`
+   - **Start Command:** `gunicorn app:app` (via `Procfile`)
+5. Click **Apply** to deploy.
 
 ---
 
-## Financial and Legal Disclaimer
+## Troubleshooting and FAQ
 
-> **IMPORTANT:** FinVise AI provides automated financial summaries and AI-generated educational budgeting recommendations based solely on user-entered data. It is **not** a bank, registered financial planner, tax consultant, or licensed investment advisor. All investment and financial decisions should be verified with qualified professionals. Past market returns (like Nifty 50 historical averages) do not guarantee future performance.
-
----
-
-## License
-
-This project is licensed under the **MIT License** — free to use, modify, and distribute with attribution.
+- **Port Conflict:** If port 5000 is occupied, set an alternative port:
+  - Windows: `$env:PORT="5050"; python app.py`
+  - macOS/Linux: `PORT=5050 python app.py`
+- **ModuleNotFoundError:** Ensure your virtual environment is active before running `pip install -r requirements.txt`.
+- **External Keys Not Provided:** If API keys are omitted, the application runs locally using rule-based calculations without errors.
 
 ---
 
-## Author
+## Disclaimer & License
 
-**Tarun Chavan**
-- GitHub: [@tarunchavan2501-source](https://github.com/tarunchavan2501-source)
-- Project: [FinVise AI — Personal Finance Advisor for India](https://chipper-toffee-138b1c.netlify.app)
+- **Disclaimer:** This project is developed for educational and portfolio demonstration purposes. It does not provide certified financial advice or official banking underwriting.
+- **License:** Distributed under the [MIT License](LICENSE).
+   git clone [https://github.com/tarunchavan2501-source/Personal-Finance-Advisor-Bot
